@@ -92,9 +92,8 @@ button{font:inherit;color:inherit}
 .tracked{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tc{position:relative;display:block;height:150px;contain:paint;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;isolation:isolate;background:radial-gradient(140% 120% at 80% 0%,color-mix(in srgb,var(--c) 38%,transparent),transparent 65%),linear-gradient(160deg,#141a3e,#0b0f28);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);transition:transform .3s var(--ease),box-shadow .3s}
 .tc:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px var(--c)}
-.tc .sp{position:absolute;z-index:-1;right:-70px;top:-10px;height:210px;width:auto;transition:transform .8s var(--ease)}
+.tc .sp{position:absolute;z-index:-1;right:-70px;top:-10px;height:210px;width:auto}
 .tc .sp.bn{right:auto;height:300px;width:auto;-webkit-mask:radial-gradient(closest-side,#000 60%,transparent)}
-.tc:hover .sp{transform:scale(1.05)}
 .tc .in{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,rgba(8,11,30,.94) 0%,rgba(8,11,30,.55) 50%,transparent 80%)}
 .tc .nm{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .tc .row{display:flex;align-items:center;gap:8px;margin:6px 0 6px}
@@ -260,8 +259,8 @@ button{font:inherit;color:inherit}
 .avs a{width:38px;height:38px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .2s}
 .avs a:hover{transform:translateY(-2px)}
 .avs img{width:100%;height:100%;object-fit:cover}
-.tstats{display:flex;gap:10px}
-.ts{padding:12px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);text-align:center;min-width:96px}
+.tstats{display:flex;gap:22px}
+.ts{flex:none;padding:12px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);text-align:center;min-width:108px}
 .ts b{display:block;font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ts span{font-size:11.5px;font-weight:700;color:var(--ink3)}
 .ts.cr b{color:var(--craft)}.ts.ok b{color:var(--gold)}
@@ -276,11 +275,14 @@ button{font:inherit;color:inherit}
   .home-hero{grid-template-columns:auto 1fr}.home-hero .hstats{grid-column:1/-1}
 }
 @media (max-width:760px){
-  .wrap{padding:0 14px 70px}.top-in{padding:10px 14px;gap:8px}
+  .wrap{padding:0 14px 70px}.top-in{position:relative;padding:10px 14px;gap:8px;display:flex;align-items:center;justify-content:space-between}
+  .nav{justify-self:start}
+  .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+  .tools{justify-self:end;margin-left:0}
   .logo b{display:none}.logo img{width:36px;height:36px}
-  .nav a{padding:7px 10px}.nav a span{display:none}
+  .nav a{padding:7px 8px}.nav a span{display:none}
   .gring{display:none}
-  .tools{margin-left:auto;gap:4px}.ib{width:36px;height:36px;border-radius:10px}
+  .tools{gap:4px}.ib{width:36px;height:36px;border-radius:10px}
   .home-hero{grid-template-columns:1fr;text-align:center;padding:26px 18px;gap:18px;justify-items:center}
   .home-hero .lg{width:96px;height:96px;border-radius:0}
   .home-hero h1{font-size:32px}.tags{justify-content:center}
@@ -294,7 +296,8 @@ button{font:inherit;color:inherit}
   .thero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 16px}.tstats{flex-wrap:wrap;justify-content:center}.avs{justify-content:center}
   .chh{flex-wrap:wrap}.chh .mini{display:none}
   .toolbar{padding:10px}
-  .tc{height:130px}.tc .sp{height:170px}.tc .ring{left:auto;right:12px;top:12px}
+  .tracked{grid-template-columns:1fr 1fr;gap:10px}
+  .tc{height:132px}.tc .sp{height:150px;right:-28px;top:0}.tc .nm{font-size:15px}.tc .ring{left:auto;right:8px;top:8px;transform:scale(.82);transform-origin:top right}
   .h2 h2{white-space:normal;letter-spacing:.14em;font-size:13.5px;line-height:1.4}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -323,7 +326,36 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-e
   .icard{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"img name" "step step"}
   .icard img{grid-area:img}
   .icard .ic{grid-area:name}
-  .icard .stp{grid-area:step;justify-self:start}
+  .icard .irow{grid-area:step;justify-self:start}
+}
+.irow{display:flex;align-items:center;gap:6px}
+.trash{height:30px;min-width:30px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;font-size:15px;line-height:1;padding:0 6px;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.trash:hover{background:rgba(255,120,120,.14);border-color:rgba(255,140,140,.5)}
+.filt{position:relative;flex:none}
+.filt-btn{height:40px}
+.filt-btn .n{font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.08)}
+.filt-btn.on{border-color:rgba(236,208,140,.55);color:var(--gold)}
+.filt-menu{position:absolute;z-index:40;top:calc(100% + 8px);right:0;width:min(460px,calc(100vw - 48px));display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:16px;background:rgba(12,16,40,.97);border:1px solid var(--line);box-shadow:0 22px 44px -18px #000;backdrop-filter:blur(16px)}
+.filt-menu[hidden]{display:none}
+.filt-menu .fb{filter:none;opacity:.75;width:auto;height:auto;padding:7px 11px;border-radius:999px;font:700 12px var(--sans);color:var(--ink2);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.filt-menu .fb.on{opacity:1;color:#1a1405;background:linear-gradient(180deg,var(--gold3),var(--gold) 60%,#d3aa5f);border-color:transparent}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bcard{padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),rgba(12,18,44,.78);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.bcard:hover{transform:translateY(-3px);border-color:rgba(236,208,140,.35);box-shadow:0 18px 36px -22px rgba(236,208,140,.45)}
+.bcard .k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bcard h3{margin:4px 0 0;font-family:var(--display);font-size:20px;font-weight:700}
+.bcard .when{font-size:13px;font-weight:700;color:var(--ink2)}
+.bcard .when b{color:var(--ink);font-variant-numeric:tabular-nums}
+.faces{display:flex;flex-wrap:wrap;gap:8px}
+.face{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s var(--ease)}
+a.face:hover{border-color:rgba(236,208,140,.45);transform:translateY(-2px)}
+.face img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.06)}
+.face span{font-weight:800;font-size:13px}
+.face small{display:block;font-weight:700;font-size:10px;color:var(--gold);letter-spacing:.06em}
+@media (max-width:760px){
+  .filt,.filt-btn{width:100%}
+  .filt-btn{justify-content:center}
+  .filt-menu{left:0;right:0;width:auto}
 }
 
 </style>
@@ -348,6 +380,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-e
 <symbol id="i-craft" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 3h6M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9.5V3"/><path d="M7.5 14h9"/></g></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></g></symbol>
 <symbol id="i-dia" viewBox="0 0 24 24"><path d="M12 2l4 10-4 10-4-10z" fill="currentColor"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-banner" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"><path d="M5 4h14v12H5z"/><path d="M8 20h8M12 16v4"/></g></symbol>
 </svg>
 <header class="top"><div class="top-in">
   <a class="logo" href="#/" aria-label="Accueil"><img id="logo" alt=""><b>Farm Genshin</b></a>
@@ -355,6 +389,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-e
     <a href="#/" data-nav="home" data-tip="Accueil"><svg><use href="#i-home"/></svg><span>Accueil</span></a>
     <a href="#/total" data-nav="total" data-tip="Suivis total"><svg><use href="#i-star"/></svg><span>Suivis total</span></a>
     <a href="#/inv" data-nav="inv" data-tip="Inventaire"><svg><use href="#i-bag"/></svg><span>Inventaire</span></a>
+    <a href="#/banners" data-nav="banners" data-tip="Bannières"><svg><use href="#i-banner"/></svg><span>Bannières</span></a>
   </nav>
   <div class="quick" id="quick"></div>
   <div class="gring" id="gring"></div>
@@ -393,7 +428,9 @@ const h = html => { const t = document.createElement("template"); t.innerHTML = 
 const ico = id => `<svg><use href="#i-${id}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const av = c => IMG["a" + c.ic];
-const splash = c => `assets/splash/${c.ic}.webp`;
+const splash = c => `assets/splash/${c.ic}.webp${c.banner ? "?v=2" : ""}`;
+const byPower = (a, b) => (ITEMS[a].r - ITEMS[b].r) || ITEMS[a].n.localeCompare(ITEMS[b].n, "fr");
+const soonChar = c => !!(c.beta || c.rel * 1000 > Date.now());
 const elIcon = e => IMG["uel_" + ELI[e]], wpIcon = w => IMG["uwp_" + WPI[w]];
 
 /* state: one shared inventory + tracked list */
@@ -506,6 +543,7 @@ function matCard(k) {
     <div class="mr">
       <div class="stp"><button class="mn-" tabindex="-1" aria-label="moins">${ico("minus")}</button><input inputmode="numeric" autocomplete="off" aria-label="${esc(it.n)}"><button class="pl" tabindex="-1" aria-label="plus">${ico("plus")}</button></div>
       <button class="mx" title="Objectif" aria-label="Remplir jusqu'à l'objectif">${ico("max")}</button>
+      <button class="trash" type="button" aria-label="Vider" title="Vider">🗑</button>
       <button class="cf" aria-label="Fabriquer">${ico("craft")}<b></b></button>
       <span class="pct"></span>
     </div></article>`);
@@ -517,6 +555,7 @@ function matCard(k) {
     ["pointerup","pointerleave","pointercancel"].forEach(ev => btn.addEventListener(ev, stop)); };
   hold($(".mn-", card), -1); hold($(".pl", card), 1);
   $(".mx", card).addEventListener("click", () => commit(Math.max(own(k), CTX.need[k] || 0)));
+  $(".trash", card).addEventListener("click", () => { if (own(k)) commit(0); });
   $(".cf", card).addEventListener("click", e => {
     const n = craftTier(k, CTX.need, e.shiftKey);
     if (n) { toast(`+${fmt(n)} ${it.n}`, "craft"); afterChange(); }
@@ -558,7 +597,7 @@ function buildMaterials(root, need, compact) {
   const cats = compact ? CATS.filter(([c]) => !OTHER.includes(c)).concat([["other","Boss · Spécialité · Couronne · Mora"]]) : CATS;
   for (const [cat, label] of cats) {
     const inCat = k => cat === "other" ? OTHER.includes(ITEMS[k].c) : ITEMS[k].c === cat;
-    const ks = keys.filter(inCat).sort((a, b) => cat === "other" ? OTHER.indexOf(ITEMS[a].c) - OTHER.indexOf(ITEMS[b].c) : 0); if (!ks.length) continue;
+    const ks = keys.filter(inCat).sort((a, b) => { const co = cat === "other" ? OTHER.indexOf(ITEMS[a].c) - OTHER.indexOf(ITEMS[b].c) : 0; return co || byPower(a, b); }); if (!ks.length) continue;
     const sec = h(`<section class="msec" data-cat="${cat}"><div class="h2"><h2>${ico("dia")}${label}</h2><span class="ln"></span><span class="cnt"></span></div></section>`);
     if (["gem", "common", "book"].includes(cat)) {
       [...new Set(ks.map(k => ITEMS[k].ch))].forEach(ch => {
@@ -641,15 +680,17 @@ function pageHome(root) {
   root.append(hero);
   root.append(h(`<div class="h2"><h2>${ico("star")}Suivis</h2><span class="ln"></span><span class="cnt" id="ntr"></span></div>`));
   const tr = h(`<div class="tracked"></div>`); root.append(tr);
-  root.append(h(`<div class="h2"><h2>${ico("dia")}Personnages</h2><span class="ln"></span><span class="cnt" id="nvis"></span></div>`));
   const tb = h(`<div class="toolbar"><label class="search">${ico("search")}<input type="search" placeholder="Rechercher" aria-label="Rechercher"></label>
     <div class="fgrp" data-f="e">${Object.keys(ELN).map(e => `<button class="fb" data-v="${e}" data-tip="${ELN[e]}" aria-label="${ELN[e]}" aria-pressed="false"><img src="${elIcon(e)}" alt=""></button>`).join("")}</div>
     <div class="fgrp" data-f="w">${Object.keys(WPN).map(w => `<button class="fb w" data-v="${w}" data-tip="${WPN[w]}" aria-label="${WPN[w]}" aria-pressed="false"><img src="${wpIcon(w)}" alt=""></button>`).join("")}</div>
     <div class="fgrp" data-f="r"><button class="fb rr" data-v="5" aria-pressed="false">5★</button><button class="fb rr" data-v="4" aria-pressed="false">4★</button></div>
     <div class="fgrp" data-f="t"><button class="fb" data-v="1" data-tip="Suivis" aria-label="Suivis" aria-pressed="false">${ico("star")}</button></div></div>`);
   root.append(tb);
-  const grid = h(`<div class="roster"></div>`); root.append(grid);
-  [...CHARS].sort((a, b) => (b.rel - a.rel) || a.n.localeCompare(b.n)).forEach(c => {
+  const headIn = h(`<div class="h2" id="h-in"><h2>${ico("dia")}Personnages</h2><span class="ln"></span><span class="cnt" id="nvis"></span></div>`);
+  const headOut = h(`<div class="h2" id="h-out"><h2>${ico("dia")}Pas encore sortis</h2><span class="ln"></span><span class="cnt" id="nout"></span></div>`);
+  const grid = h(`<div class="roster"></div>`), gridOut = h(`<div class="roster"></div>`);
+  root.append(headIn, grid, headOut, gridOut);
+  const cardOf = c => {
     const card = h(`<div class="cc${c.aloy ? " aloy" : ""}" data-id="${c.id}" data-r="${c.r}" data-e="${c.e}" role="button" tabindex="0" aria-label="${esc(c.n)}">
       <div class="pt"><img class="av" src="${av(c)}" alt=""><img class="el" src="${elIcon(c.e)}" alt=""><img class="wp" src="${wpIcon(c.w)}" alt="">${c.beta ? `<span class="bt">${c.beta}</span>` : ""}</div>
       <span class="ok">${ico("check")}</span>
@@ -658,15 +699,19 @@ function pageHome(root) {
     const toggle = () => { if (toggleTrack(c.id)) toast(c.n, "star"); };
     card.addEventListener("click", e => { if (!e.target.closest(".go")) toggle(); });
     card.addEventListener("keydown", e => { if (e.target !== card) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } if (e.key === "o") location.hash = "#/c/" + c.id; });
-    grid.append(card);
-  });
+    return card;
+  };
+  [...CHARS].sort((a, b) => (b.rel - a.rel) || a.n.localeCompare(b.n, "fr")).forEach(c => (soonChar(c) ? gridOut : grid).append(cardOf(c)));
   const F = { q: "", e: new Set(), w: new Set(), r: new Set(), t: new Set() };
   const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const apply = () => { let n = 0;
-    $$(".cc", grid).forEach(el => { const c = CH[el.dataset.id];
+  const apply = () => {
+    const count = box => { let n = 0, all = 0; $$(".cc", box).forEach(el => { const c = CH[el.dataset.id]; all++;
       const ok = (!F.q || norm(c.n + " " + ELN[c.e] + " " + WPN[c.w]).includes(F.q)) && (!F.e.size || F.e.has(c.e)) && (!F.w.size || F.w.has(c.w)) && (!F.r.size || F.r.has(String(c.r))) && (!F.t.size || isTracked(c.id));
-      el.classList.toggle("hide", !ok); n += ok; });
-    $("#nvis").innerHTML = `<b>${n}</b> / ${CHARS.length}`; };
+      el.classList.toggle("hide", !ok); n += ok; }); return [n, all]; };
+    const [nIn, allIn] = count(grid), [nOut, allOut] = count(gridOut);
+    $("#nvis").innerHTML = `<b>${nIn}</b> / ${allIn}`; $("#nout").innerHTML = `<b>${nOut}</b> / ${allOut}`;
+    headOut.style.display = gridOut.style.display = nOut ? "" : "none";
+  };
   $("input", tb).addEventListener("input", e => { F.q = norm(e.target.value.trim()); apply(); });
   $$(".fgrp", tb).forEach(g => $$(".fb", g).forEach(b => b.addEventListener("click", () => { const s = F[g.dataset.f]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v); b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); apply(); })));
   return { refresh() {
@@ -678,7 +723,7 @@ function pageHome(root) {
       const card = h(`<a class="tc" href="#/c/${id}" data-e="${c.e}"><img class="sp${c.banner ? " bn" : ""}" src="${splash(c)}" alt="" onerror="this.remove()"${c.banner ? ` style="left:calc(66% - ${c.id === "anastasya" ? 238 : 275}px);top:${c.id === "anastasya" ? -6 : 8}px"` : ""}><div class="in"><span class="nm">${esc(c.n)}</span>
         <div class="row"><img src="${elIcon(c.e)}" alt=""><span>${m.nOwn + m.nCraft} / ${m.n}</span>${m.nCraft ? `<span style="color:var(--craft)">⚗ ${m.nCraft}</span>` : ""}</div></div><div class="mb"><i style="width:${m.p * 100}%"></i></div></a>`);
       const r = ring(50, 4.5); r.set(m.p); $(".lbl", r).textContent = Math.floor(m.p * 100) + "%"; card.append(r); tr.append(card); });
-    $$(".cc", grid).forEach(el => el.classList.toggle("on", isTracked(el.dataset.id)));
+    $$(".cc", grid).concat($$(".cc", gridOut)).forEach(el => el.classList.toggle("on", isTracked(el.dataset.id)));
     apply();
   } };
 }
@@ -692,12 +737,10 @@ function pageChar(root, id) {
     <div class="art">${art}<span class="corner tl"></span><span class="corner br"></span></div>
     <aside class="side"><div class="sh"><div class="rg"></div><div style="min-width:0"><div class="sname">${esc(c.n)}</div>
       <div class="chips"><span class="chip"><img src="${elIcon(c.e)}" alt="">${ELN[c.e]}</span><span class="chip w"><img src="${wpIcon(c.w)}" alt="">${WPN[c.w]}</span><span class="chip g">${"★".repeat(c.r)}</span>${c.beta ? `<span class="chip g">${c.beta}</span>` : ""}</div></div></div>
-      <div class="cbars"></div>
-      <div class="sact"><button class="btn ghost trk">${ico("star")}<span></span></button><a class="btn ghost" href="#/total">${ico("star")}Suivis total</a><a class="btn ghost" href="#/inv">${ico("bag")}Inventaire</a></div></aside></section>`);
+      <div class="cbars"></div></aside></section>`);
   const im = $(".art .sp", hero); im.addEventListener("error", () => { im.replaceWith(h(`<img class="avf" src="${av(c)}" alt="">`)); });
   const big = ring(124, 9, "big"); $(".rg", hero).replaceWith(big);
   root.append(hero);
-  $(".trk", hero).addEventListener("click", () => toggleTrack(id));
   const bar = subbar(); root.append(bar);
   const mats = h(`<div></div>`); root.append(mats); MATROOT = mats;
   CTX = { ...needsOf([id]), showWho: false }; buildMaterials(mats, CTX.need, true);
@@ -705,7 +748,6 @@ function pageChar(root, id) {
     CTX = { ...needsOf([id]), showWho: false }; CTX.model = compute(CTX.need); const m = CTX.model;
     big.set(m.p); $(".lbl", big).innerHTML = `<div><b>${Math.floor(m.p * 100)}<small>%</small></b><span>${m.nOwn + m.nCraft} / ${m.n}</span></div>`;
     $(".cbars", hero).innerHTML = CATS.filter(([k]) => m.cat[k]).map(([k, l]) => `<div class="cb"><div class="h"><span>${l}</span><b>${Math.floor(m.cat[k].p * 100)} %</b></div><div class="track"><i style="width:${m.cat[k].p * 100}%"></i></div></div>`).join("");
-    const on = isTracked(id); $(".trk", hero).classList.toggle("on", on); $(".trk span", hero).textContent = on ? "Suivi" : "Suivre";
     paintMaterials(mats); paintCounts(bar);
   } };
 }
@@ -741,7 +783,7 @@ function pageInv(root) {
   const hero = h(`<section class="thero"><div><h1>Inventaire</h1></div>
     <div class="tstats"><div class="ts"><b class="kinds"></b><span>objets</span></div><div class="ts ok"><b class="owned"></b><span>en stock</span></div></div></section>`);
   root.append(hero);
-  const tb = h(`<div class="toolbar"><label class="search">${ico("search")}<input type="search" placeholder="Rechercher" aria-label="Rechercher"></label><div class="fgrp invf"></div></div>`);
+  const tb = h(`<div class="toolbar"><label class="search">${ico("search")}<input type="search" placeholder="Rechercher" aria-label="Rechercher"></label><div class="filt"><button class="filt-btn btn ghost" type="button" aria-expanded="false" aria-haspopup="listbox">${ico("filter")}Filtre <span class="n" hidden></span></button><div class="filt-menu" hidden></div></div></div>`);
   root.append(tb);
   const box = h(`<div></div>`);
   root.append(box);
@@ -762,24 +804,28 @@ function pageInv(root) {
     $(".kinds", hero).textContent = fmt(n);
   };
   const build = data => {
-    const fgrp = $(".invf", tb);
-    fgrp.innerHTML = data.groups.map(g => `<button class="fb" type="button" data-v="${g.id}" aria-pressed="false">${esc(g.n)}</button>`).join("");
+    const menu = $(".filt-menu", tb), btn = $(".filt-btn", tb);
+    menu.innerHTML = data.groups.map(g => `<button class="fb" type="button" data-v="${g.id}" aria-pressed="false">${esc(g.n)}</button>`).join("");
+    const sync = () => { const n = F.g.size, badge = $(".n", btn); badge.hidden = !n; badge.textContent = n; btn.classList.toggle("on", n > 0); };
+    btn.addEventListener("click", e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+    menu.addEventListener("click", e => e.stopPropagation());
     const by = {};
     data.items.forEach(it => (by[it.g] = by[it.g] || []).push(it));
     data.groups.forEach(g => {
-      const list = by[g.id]; if (!list) return;
+      const list = (by[g.id] || []).slice().sort((a, b) => a.r - b.r || a.n.localeCompare(b.n, "fr")); if (!list.length) return;
       const sec = h(`<section class="igroup"><div class="h2"><h2>${ico("dia")}${esc(g.n)}</h2><span class="ln"></span><span class="cnt"><b>${list.length}</b></span></div><div class="invgrid"></div></section>`);
       const grid = $(".invgrid", sec);
       list.forEach(it => {
         const card = h(`<article class="icard" data-key="${esc(it.id)}" data-g="${it.g}" data-r="${it.r}" data-q="${esc(norm(it.n + " " + g.n))}">
           <img src="assets/mat/${esc(it.id)}.png" alt="" draggable="false">
           <div class="ic"><div class="nm" title="${esc(it.n)}">${esc(it.n)}</div><div class="tp">${esc(g.n)}</div></div>
-          <div class="stp"><button class="mn-" type="button" tabindex="-1" aria-label="moins">${ico("minus")}</button><input inputmode="numeric" autocomplete="off" aria-label="${esc(it.n)}" value="0"><button class="pl" type="button" tabindex="-1" aria-label="plus">${ico("plus")}</button></div>
+          <div class="irow"><div class="stp"><button class="mn-" type="button" tabindex="-1" aria-label="moins">${ico("minus")}</button><input inputmode="numeric" autocomplete="off" aria-label="${esc(it.n)}" value="0"><button class="pl" type="button" tabindex="-1" aria-label="plus">${ico("plus")}</button></div><button class="trash" type="button" aria-label="Vider" title="Vider">🗑</button></div>
         </article>`);
         const inp = $("input", card);
         const commit = v => { setOwn(it.id, v); afterChange(); };
         $(".mn-", card).addEventListener("click", () => commit(own(it.id) - 1));
         $(".pl", card).addEventListener("click", () => commit(own(it.id) + 1));
+        $(".trash", card).addEventListener("click", () => { if (own(it.id)) commit(0); });
         inp.addEventListener("focus", () => { inp.value = own(it.id) || ""; requestAnimationFrame(() => inp.select()); });
         inp.addEventListener("input", () => { inp.value = inp.value.replace(/[^\d]/g, ""); });
         inp.addEventListener("blur", () => commit(+inp.value.replace(/[^\d]/g, "") || 0));
@@ -788,9 +834,9 @@ function pageInv(root) {
       });
       box.append(sec);
     });
-    $$(".fb", fgrp).forEach(b => b.addEventListener("click", () => {
+    $$(".fb", menu).forEach(b => b.addEventListener("click", () => {
       F.g.has(b.dataset.v) ? F.g.delete(b.dataset.v) : F.g.add(b.dataset.v);
-      b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); apply();
+      b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); sync(); apply();
     }));
     $("input", tb).addEventListener("input", e => { F.q = norm(e.target.value.trim()); apply(); });
     built = true;
@@ -817,18 +863,81 @@ function pageInv(root) {
   } };
 }
 
+/* bannières : calendrier officiel, relu à chaque visite */
+const BANNER_API = "https://api.ennead.cc/mihoyo/genshin/calendar?lang=fr-fr";
+let BANNER_CACHE = null, BANNER_AT = 0, BANNER_TIMER = 0;
+function loadBanners() {
+  if (BANNER_CACHE && Date.now() - BANNER_AT < 600000) return Promise.resolve(BANNER_CACHE);
+  return fetch(BANNER_API).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => (BANNER_CACHE = d, BANNER_AT = Date.now(), d));
+}
+function leftLabel(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+  if (d) return d + " j " + h + " h";
+  if (h) return h + " h " + m + " min";
+  return Math.max(m, 1) + " min";
+}
+function whenText(t) { return new Date(t * 1000).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
+function unitFace(u) {
+  const c = CH[String(u.id)];
+  const src = c ? av(c) : (u.icon || "");
+  const stars = u.rarity ? "★".repeat(+u.rarity) : "";
+  const body = `<img src="${esc(src)}" alt="" draggable="false"><span>${esc(u.name || "")}${stars ? `<small>${stars}</small>` : ""}</span>`;
+  return c ? `<a class="face" href="#/c/${c.id}" data-e="${c.e}">${body}</a>` : `<span class="face">${body}</span>`;
+}
+function paintBannerTimes(root) {
+  const now = Date.now() / 1000;
+  $$("[data-ts]", root).forEach(el => { const t = +el.dataset.ts; el.textContent = whenText(t) + " · " + leftLabel(t - now); });
+}
+function pageBanners(root) {
+  $("#bgfx").style.setProperty("--pc", "var(--gold)");
+  root.append(h(`<section class="thero"><div><h1>Bannières</h1><div class="tags" style="margin-top:10px"><span class="tag">Calendrier officiel</span><span class="tag">Mise à jour automatique</span></div></div></section>`));
+  root.append(h(`<div class="h2"><h2>${ico("banner")}En cours</h2><span class="ln"></span></div>`));
+  const nowGrid = h(`<div class="bgrid"></div>`); root.append(nowGrid);
+  root.append(h(`<div class="h2"><h2>${ico("banner")}Prochaine</h2><span class="ln"></span></div>`));
+  const nextGrid = h(`<div class="bgrid"></div>`); root.append(nextGrid);
+  clearInterval(BANNER_TIMER);
+  const draw = data => {
+    const now = Date.now() / 1000;
+    const list = (data.banners || []).filter(b => b.start_time && b.end_time);
+    const current = list.filter(b => b.start_time <= now && now < b.end_time);
+    const future = list.filter(b => b.start_time > now).sort((a, b) => a.start_time - b.start_time);
+    const nextAt = future.length ? future[0].start_time : 0;
+    const next = future.filter(b => b.start_time === nextAt);
+    const card = (b, mode) => `<article class="bcard"><div class="k">${mode === "next" ? "Prochaine" : "En cours"} · ${esc(b.version || "")}</div><h3>${esc(b.name || "Vœux")}</h3><div class="when">${mode === "next" ? "Début" : "Fin"} <b data-ts="${mode === "next" ? b.start_time : b.end_time}"></b></div><div class="faces">${(b.characters || []).concat(b.weapons || []).map(unitFace).join("")}</div></article>`;
+    nowGrid.innerHTML = current.length ? current.map(b => card(b, "now")).join("") : `<div class="empty">Aucune bannière en cours</div>`;
+    if (next.length) nextGrid.innerHTML = next.map(b => card(b, "next")).join("");
+    else {
+      const upcoming = CHARS.filter(soonChar).sort((a, b) => (a.rel - b.rel) || a.n.localeCompare(b.n, "fr"));
+      nextGrid.innerHTML = upcoming.length
+        ? `<article class="bcard"><div class="k">En attente d'annonce</div><h3>Personnages à venir</h3><div class="when">Dès que la prochaine bannière est officielle, elle s'affiche ici toute seule.</div><div class="faces">${upcoming.map(c => `<a class="face" href="#/c/${c.id}" data-e="${c.e}"><img src="${av(c)}" alt="" draggable="false"><span>${esc(c.n)}<small>${"★".repeat(c.r)}</small></span></a>`).join("")}</div></article>`
+        : `<div class="empty">La prochaine bannière n'est pas encore annoncée</div>`;
+    }
+    paintBannerTimes(root);
+  };
+  return { refresh() {
+    if (nowGrid.dataset.ready) { paintBannerTimes(root); return; }
+    nowGrid.innerHTML = `<div class="empty">…</div>`;
+    loadBanners().then(d => {
+      nowGrid.dataset.ready = "1"; draw(d);
+      BANNER_TIMER = setInterval(() => { if (!nowGrid.isConnected) { clearInterval(BANNER_TIMER); return; } paintBannerTimes(root); }, 30000);
+    }).catch(() => { nowGrid.innerHTML = `<div class="empty">Calendrier indisponible</div>`; nextGrid.innerHTML = ""; });
+  } };
+}
+
 /* router */
-function parse() { const p = location.hash.replace(/^#\/?/, "").split("/"); if (p[0] === "c" && p[1]) return { name: "char", id: decodeURIComponent(p[1]) }; if (p[0] === "total") return { name: "total" }; if (p[0] === "inv") return { name: "inv" }; return { name: "home" }; }
+function parse() { const p = location.hash.replace(/^#\/?/, "").split("/"); if (p[0] === "c" && p[1]) return { name: "char", id: decodeURIComponent(p[1]) }; if (p[0] === "total") return { name: "total" }; if (p[0] === "inv") return { name: "inv" }; if (p[0] === "banners") return { name: "banners" }; return { name: "home" }; }
 let ROUTE;
 function render() {
   ROUTE = parse(); MATROOT = null; const view = $("#view"); view.innerHTML = "";
   const page = h(`<div class="page"></div>`); view.append(page);
-  PAGE = ROUTE.name === "char" ? pageChar(page, ROUTE.id) : ROUTE.name === "total" ? pageTotal(page) : ROUTE.name === "inv" ? pageInv(page) : pageHome(page);
+  PAGE = ROUTE.name === "char" ? pageChar(page, ROUTE.id) : ROUTE.name === "total" ? pageTotal(page) : ROUTE.name === "inv" ? pageInv(page) : ROUTE.name === "banners" ? pageBanners(page) : pageHome(page);
   window.scrollTo({ top: 0, behavior: "instant" }); refreshAll();
 }
 function refreshAll() { paintHeader(ROUTE); PAGE && PAGE.refresh(); }
 function afterChange() { save(); refreshAll(); }
 addEventListener("hashchange", render);
+addEventListener("click", () => $$(".filt").forEach(box => { const m = $(".filt-menu", box); if (!m || m.hidden) return; m.hidden = true; const b = $(".filt-btn", box); if (b) b.setAttribute("aria-expanded", "false"); }));
 addEventListener("storage", e => { if (e.key === STORE) { try { const s = JSON.parse(e.newValue); if (s && s.v === 3) state = s; } catch (_) {} render(); } });
 addEventListener("keydown", e => { if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   const f = { "1": "all", "2": "todo", "3": "done" }[e.key]; const b = $(".subbar"); if (f && b) b._set(f); });
