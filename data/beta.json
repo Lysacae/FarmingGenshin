@@ -1,0 +1,41 @@
+{
+  "material": {
+    "id": "beta-flint",
+    "name": "Silex endommagé",
+    "icon": "beta/flint.png",
+    "rank": 4,
+    "category": "boss"
+  },
+  "characters": [
+    {
+      "id": "beta-anastasya",
+      "name": "Anastasya",
+      "element": "Cryo",
+      "weapon": "Arc",
+      "rank": 5,
+      "portrait": "beta/anastasya.jpg",
+      "icon": "beta/anastasya.jpg",
+      "gem": ["104161", "104162", "104163", "104164"],
+      "specialty": "101273",
+      "mob": ["112149", "112150", "112151"],
+      "boss": "113093",
+      "books": ["104365", "104366", "104367"],
+      "weekly": "113081"
+    },
+    {
+      "id": "beta-danica",
+      "name": "Danica",
+      "element": "Électro",
+      "weapon": "Claymore",
+      "rank": 5,
+      "portrait": "beta/danica.jpg",
+      "icon": "beta/danica.jpg",
+      "gem": ["104141", "104142", "104143", "104144"],
+      "specialty": "101276",
+      "mob": ["112146", "112147", "112148"],
+      "boss": "beta-flint",
+      "books": ["104371", "104372", "104373"],
+      "weekly": "113088"
+    }
+  ]
+}
